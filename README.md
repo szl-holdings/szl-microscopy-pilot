@@ -15,6 +15,10 @@
 
 A small, CPU-only example of how to attach a checkable explanation to an image-quality measurement. It reads two images, verifies their recorded byte hashes, measures a few simple pixel properties, and writes a JSON report with evidence, caveats, and a pending human decision. The example uses a matched field from [BBBC006v1](https://bbbc.broadinstitute.org/BBBC006), an openly released U2OS microscopy image set. This is a worked quality-control example, not a benchmark result or a biological finding.
 
+## Scope and data boundary
+
+The repository provides a CPU-only BBBC006 quality-control example, offline HistoForge intake, and study-to-training planning. The pathology frontier workflow uses no patient data. No real histology images or weights are bundled or downloaded. HistoForge intake writes a private, non-executable evidence record and does not authorize private dataset upload.
+
 ## HistoForge histology → guarded training intake (no compute)
 
 SZL now has an **offline, source-pinned HistoForge ingestion contract**
@@ -144,3 +148,13 @@ After the pip install above, `python -m unittest discover -s tests` runs the sam
 No patient data, paid model service, credential, or Docker environment is required.
 
 Estate on Hugging Face: models, datasets and Spaces are published under the [SZLHOLDINGS](https://huggingface.co/SZLHOLDINGS) org. This repository publishes none of them; its example images, manifest, and reports live here.
+
+
+
+## What this is NOT
+
+- The BBBC006 example is not a benchmark result or a biological finding.
+- The QC report leaves the human decision pending.
+- The HistoForge integration does not authorize HistoForge/Modal execution, a new GPU job, billable activity, model evaluation, publication, or a clinical claim.
+- The pathology frontier command does not create a trainable GPU job.
+- The pathology frontier workflow downloads no weights, runs no paid GPU jobs, and has no completed external benchmark.
