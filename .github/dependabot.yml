@@ -4,6 +4,14 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    open-pull-requests-limit: 2
+    groups:
+      actions:
+        patterns:
+          - '*'
+        update-types:
+          - minor
+          - patch
   # uv, not pip: the pip ecosystem updates .txt and PEP 621 pyproject.toml
   # files but not uv.lock, so its PRs would fail CI's `uv lock --check`.
   # Dependabot security updates for this repository already use uv.
@@ -11,4 +19,11 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 2
+    groups:
+      deps:
+        patterns:
+          - '*'
+        update-types:
+          - minor
+          - patch
